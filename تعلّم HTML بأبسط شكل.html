@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تعلّم HTML بأبسط شكل</title>
+<meta name="claude:search" content="درس عربي مبسّط لتعلّم كتابة صفحة ويب بلغة HTML للمبتدئين، مناسب لمادة المهارات الرقمية للصف العاشر. يشرح الوسوم وهيكل الصفحة والعناوين والقوائم والروابط والصور وتنسيق CSS البسيط، ويحتوي محرراً تجريبياً يعرض النتيجة مباشرة.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ee; --panel:#ffffff; --text:#1f2430; --muted:#5d6475; --accent:#0b7a75; --accent-text:#fff;
+  --code-bg:#1e2433; --code-text:#e8ecf5; --line:#d9d5c8;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#12161f; --panel:#1b2130; --text:#eef1f7; --muted:#a3abbd; --accent:#3fc6bd; --accent-text:#0d1a19;
+    --code-bg:#0b0e15; --code-text:#e8ecf5; --line:#2f3750;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#12161f; --panel:#1b2130; --text:#eef1f7; --muted:#a3abbd; --accent:#3fc6bd; --accent-text:#0d1a19;
+  --code-bg:#0b0e15; --code-text:#e8ecf5; --line:#2f3750;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.9;font-size:17px}
+header{padding:40px 20px 24px;max-width:760px;margin:0 auto}
+header h1{font-size:clamp(28px,6vw,42px);margin:0 0 8px;line-height:1.4}
+header p{margin:0;color:var(--muted)}
+nav{max-width:760px;margin:0 auto;padding:0 20px 8px;display:flex;flex-wrap:wrap;gap:8px}
+nav a{color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 14px;font-size:15px}
+nav a:hover{background:var(--panel)}
+main{max-width:760px;margin:0 auto;padding:8px 20px 60px}
+section{margin-top:36px;padding-inline-start:16px;border-inline-start:4px solid var(--accent)}
+h2{margin:0 0 6px;font-size:24px}
+p{margin:6px 0}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:15px}
+pre{direction:ltr;text-align:left;background:var(--code-bg);color:var(--code-text);border-radius:12px;padding:14px;overflow-x:auto;font-size:15px;line-height:1.6;margin:10px 0;font-family:Consolas,"Courier New",monospace}
+button{font:inherit;font-size:15px;border:0;border-radius:10px;padding:6px 16px;background:var(--accent);color:var(--accent-text);cursor:pointer;font-weight:600}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+#editor{margin-top:48px}
+textarea{width:100%;height:240px;direction:ltr;text-align:left;font-family:Consolas,"Courier New",monospace;font-size:15px;background:var(--code-bg);color:var(--code-text);border:0;border-radius:12px;padding:14px;resize:vertical}
+iframe{width:100%;height:260px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:10px}
+ul.sum{padding-inline-start:22px}
+
+/* Intro animation */
+body.locked{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;background:transparent}
+.intro .pn{position:absolute;left:0;right:0;height:50.5%;background:radial-gradient(ellipse at 50% 50%,#0f3a4a 0%,#071a26 70%);transition:transform .9s cubic-bezier(.77,0,.18,1)}
+.intro .pn.t{top:0}.intro .pn.b{bottom:0}
+.intro.out .pn.t{transform:translateY(-101%)}
+.intro.out .pn.b{transform:translateY(101%)}
+.intro-content{position:relative;text-align:center;padding:24px;color:#fff;transition:opacity .4s ease}
+.intro.out .intro-content{opacity:0}
+.fl{position:absolute;font-family:Consolas,"Courier New",monospace;direction:ltr;color:rgba(63,198,189,.22);font-size:clamp(16px,3vw,26px);animation:fl 7s ease-in-out infinite;pointer-events:none}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+.it{margin:0;font-weight:800;line-height:1.5}
+.it.l1{font-size:clamp(38px,10vw,84px)}
+.it.l2{font-size:clamp(22px,5.5vw,42px);font-weight:600;color:#cfe9e7}
+.w{display:inline-block;opacity:0;transform:translateY(44px);filter:blur(12px);animation:wIn .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i) * .26s + .3s);margin-inline:.12em}
+@keyframes wIn{to{opacity:1;transform:none;filter:blur(0)}}
+.badge{direction:ltr;font-family:Consolas,"Courier New",monospace;color:#3fc6bd;border:2px solid #3fc6bd;border-radius:12px;padding:0 .35em;text-shadow:0 0 18px rgba(63,198,189,.7);box-shadow:0 0 24px rgba(63,198,189,.25)}
+.ln{height:3px;width:0;margin:18px auto;border-radius:3px;background:linear-gradient(90deg,transparent,#3fc6bd,transparent);animation:ln 1.2s ease-out 1.9s forwards}
+@keyframes ln{to{width:min(260px,60vw)}}
+.bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:#3fc6bd;z-index:2;animation:bar 4.3s linear forwards}
+@keyframes bar{to{width:100%}}
+.skip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;z-index:3;background:transparent;color:#cfe9e7;border:1px solid rgba(255,255,255,.35);font-size:14px;padding:4px 14px}
+@media (prefers-reduced-motion:reduce){.w,.ln,.fl{animation:none;opacity:1;transform:none;filter:none}.ln{width:200px}.intro .pn{transition:none}}
+
+/* Cartoon theme */
+:root:root:root{
+  color-scheme:light;
+  --bg:#fff3c4; --panel:#ffffff; --text:#2b2140; --muted:#5a4d78; --accent:#e8336d; --accent-text:#ffffff;
+  --code-bg:#2b2140; --code-text:#fff6d6; --line:#2b2140; --ol:#2b2140;
+}
+body{
+  font-family:"Baloo Bhaijaan 2","Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-weight:500;
+  background-color:var(--bg);
+  background-image:radial-gradient(rgba(232,51,109,.18) 2.5px,transparent 2.5px);background-size:26px 26px;
+}
+body::before,body::after{position:fixed;font-size:44px;z-index:-1;pointer-events:none;animation:bob 4s ease-in-out infinite}
+body::before{content:"☁️";top:14%;left:5%}
+body::after{content:"⭐";bottom:12%;right:5%;animation-delay:1.5s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+h1,h2,button{font-family:Lalezar,"Baloo Bhaijaan 2","Segoe UI",Tahoma,Arial,sans-serif;font-weight:400}
+header{padding-top:34px}
+header h1{display:inline-block;background:#ffd84d;color:var(--ol);border:4px solid var(--ol);border-radius:24px;padding:4px 26px;box-shadow:7px 7px 0 var(--ol);transform:rotate(-1.5deg);font-size:clamp(30px,7vw,50px)}
+header p{margin-top:16px;font-size:18px;color:var(--text)}
+nav{gap:10px;padding-bottom:12px}
+nav a{font-family:Lalezar,"Baloo Bhaijaan 2",Arial,sans-serif;color:var(--ol);border:3px solid var(--ol);box-shadow:3px 3px 0 var(--ol);padding:0 16px;font-size:17px;transition:transform .12s,box-shadow .12s}
+nav a:nth-child(4n+1){background:#ffd84d}nav a:nth-child(4n+2){background:#7ae7ff}nav a:nth-child(4n+3){background:#ffb3cf}nav a:nth-child(4n){background:#b6f27a}
+nav a:hover{transform:translate(-2px,-2px) rotate(-2deg);box-shadow:5px 5px 0 var(--ol)}
+section{background:var(--panel);border:3px solid var(--ol);border-radius:26px;padding:18px 20px 20px;box-shadow:7px 7px 0 var(--ol);transition:transform .15s,box-shadow .15s}
+section:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ol)}
+main>section:nth-of-type(4n+2){background:#e3f8ff}
+main>section:nth-of-type(4n+3){background:#ffe6ef}
+main>section:nth-of-type(4n){background:#eaffd6}
+h2{font-size:28px;text-shadow:2px 2px 0 #ffd84d;letter-spacing:.2px}
+h2::before{margin-inline-end:8px;text-shadow:none}
+#s1 h2::before{content:"🌟"}#s2 h2::before{content:"🏷️"}#s3 h2::before{content:"📁"}#s4 h2::before{content:"🏗️"}
+#s5 h2::before{content:"🔤"}#s6 h2::before{content:"📋"}#s7 h2::before{content:"🔗"}#s8 h2::before{content:"🎨"}
+#editor h2::before{content:"🧪"}
+.note{background:#fff8d6;border:2.5px dashed var(--ol);border-radius:16px;color:var(--text);font-size:16px}
+pre{border:3px solid var(--ol);border-radius:18px;box-shadow:5px 5px 0 #e8336d}
+button{font-size:19px;border:3px solid var(--ol);border-radius:16px;padding:2px 22px;background:var(--accent);color:#fff;box-shadow:4px 4px 0 var(--ol);transition:transform .1s,box-shadow .1s}
+button:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ol)}
+button:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ol)}
+button.alt{background:#fff;color:var(--ol);border:3px solid var(--ol)}
+textarea{border:3px solid var(--ol);border-radius:18px;box-shadow:5px 5px 0 #3dc9f0}
+iframe{border:3px solid var(--ol);border-radius:18px;box-shadow:5px 5px 0 #b6f27a}
+#editor{padding:18px 20px 22px!important;border:3px solid var(--ol)!important;background:#fff0b3!important}
+ul.sum li::marker{content:"✅ "}
+/* intro in the same style */
+.intro .pn{background:radial-gradient(circle at 50% 50%,#7b5cff 0%,#4b2fd6 80%)}
+.intro-content{color:#fff}
+.it{font-family:Lalezar,"Baloo Bhaijaan 2",Arial,sans-serif;font-weight:400;text-shadow:4px 4px 0 #2b2140}
+.it.l2{color:#fff6d6;font-weight:400}
+.badge{color:#ffd84d;border-color:#ffd84d;background:#2b2140;text-shadow:none;box-shadow:5px 5px 0 #e8336d;transform:rotate(-3deg)}
+.ln{background:linear-gradient(90deg,transparent,#ffd84d,transparent)}
+.bar{background:#ffd84d}
+.fl{color:rgba(255,255,255,.28)}
+.skip{font-family:Lalezar,Arial,sans-serif;color:#fff;border:2px solid #fff;box-shadow:none}
+
+/* Practice page */
+body.pm>header,body.pm>nav,body.pm>#lessons{display:none}
+body:not(.pm) #practice{display:none}
+.cta-wrap{text-align:center;margin-top:44px}
+.cta{display:inline-block;font-family:Lalezar,"Baloo Bhaijaan 2",Arial,sans-serif;font-size:clamp(22px,5vw,30px);text-decoration:none;color:#fff;background:#e8336d;border:4px solid var(--ol);border-radius:22px;padding:6px 30px;box-shadow:6px 6px 0 var(--ol);animation:wob 2.4s ease-in-out infinite;transition:box-shadow .1s}
+.cta:hover{box-shadow:8px 8px 0 var(--ol)}
+.cta:active{transform:translate(5px,5px);box-shadow:1px 1px 0 var(--ol);animation:none}
+.cta:focus-visible{outline:3px solid var(--ol);outline-offset:4px}
+@keyframes wob{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.cta{animation:none}}
+#practice{max-width:760px;margin:0 auto;padding:30px 20px 60px}
+#practice .top h1{display:inline-block;background:#ffd84d;color:var(--ol);border:4px solid var(--ol);border-radius:24px;padding:4px 26px;box-shadow:7px 7px 0 var(--ol);transform:rotate(1.5deg);font-size:clamp(30px,7vw,48px);margin:0 0 8px}
+#practice .top p{margin:10px 0}
+.prog{display:flex;align-items:center;gap:12px;margin:14px 0 0;font-family:Lalezar,Arial,sans-serif;font-size:22px}
+.stars{letter-spacing:4px}
+.back{display:inline-block;margin-bottom:14px;font-family:Lalezar,Arial,sans-serif;font-size:18px;text-decoration:none;color:var(--ol);background:#fff;border:3px solid var(--ol);border-radius:14px;padding:0 16px;box-shadow:3px 3px 0 var(--ol)}
+#practice h2::before{content:"🎯"}
+.ch textarea{height:130px}
+.ch iframe{height:150px}
+.ch.done{background:#d9ffc2!important}
+.ch.done h2::before{content:"✅"}
+.fb{margin-top:10px;font-size:17px;min-height:26px}
+.fb.bad{color:#b3123e}.fb.ok{color:#17692a;font-weight:700}
+.fb code{direction:ltr;unicode-bidi:isolate;background:rgba(43,33,64,.1);border-radius:6px;padding:0 6px;font-family:Consolas,monospace}
+.win{display:none;text-align:center;font-family:Lalezar,Arial,sans-serif;font-size:26px;margin-top:30px;background:#ffd84d;border:4px solid var(--ol);border-radius:22px;box-shadow:6px 6px 0 var(--ol);padding:12px}
+.win.show{display:block}
+.cf{position:fixed;top:-40px;font-size:28px;z-index:200;pointer-events:none;animation:cf linear forwards}
+@keyframes cf{to{transform:translateY(112vh) rotate(540deg)}}
+</style>
+</head>
+<body class="locked">
+<div class="intro" id="intro" role="presentation">
+  <div class="pn t"></div><div class="pn b"></div>
+  <div id="fl"></div>
+  <button class="skip" id="skip">تخطّي</button>
+  <div class="intro-content">
+    <h1 class="it l1"><span class="w" style="--i:0">دليلك</span> <span class="w" style="--i:1">الشامل</span></h1>
+    <div class="ln"></div>
+    <p class="it l2"><span class="w" style="--i:3">لصناعة</span> <span class="w" style="--i:4">موقع</span> <span class="w" style="--i:5">عن</span> <span class="w" style="--i:6">طريق</span> <span class="w badge" style="--i:7">HTML</span></p>
+  </div>
+  <div class="bar"></div>
+</div>
+<header>
+  <h1>كيف تصنع صفحة ويب بلغة HTML؟</h1>
+  <p>شرح مبسّط للمبتدئين، مناسب لمادة المهارات الرقمية للصف العاشر. اقرأ، ثم اضغط «جرّبه» لترى النتيجة مباشرة.</p>
+</header>
+<nav aria-label="الدروس">
+  <a href="#s1">ما هي HTML؟</a><a href="#s2">الوسم</a><a href="#s3">أول ملف</a><a href="#s4">هيكل الصفحة</a>
+  <a href="#s5">العناوين والفقرات</a><a href="#s6">القوائم</a><a href="#s7">الروابط والصور</a><a href="#s8">الألوان</a><a href="#editor">المحرّر</a>
+</nav>
+
+<main id="lessons">
+<section id="s1">
+  <h2>1. ما هي HTML؟</h2>
+  <p>HTML لغة ترميز تصف محتوى صفحة الويب: العناوين والنصوص والصور والروابط. المتصفح (مثل كروم) يقرأ الكود ويعرضه لك كصفحة.</p>
+  <p>فكّر في الصفحة كجسم الإنسان: HTML هو الهيكل، و CSS هي الألوان والخطوط والتنسيق، أي المظهر.</p>
+</section>
+
+<section id="s2">
+  <h2>2. الوسم (Tag)</h2>
+  <p>الوسم هو اللبنة الأساسية. يُكتب بين الإشارتين &lt; &gt;، وله وسم فتح ووسم إغلاق، وفي وسم الإغلاق نضيف شرطة مائلة /.</p>
+<pre>&lt;p&gt;مرحباً بكم في صفحتي&lt;/p&gt;</pre>
+  <div class="row"><button onclick="tryIt(this)">جرّبه</button></div>
+  <p class="note">وسم الفتح: &lt;p&gt; · المحتوى: النص بينهما · وسم الإغلاق: &lt;/p&gt;</p>
+</section>
+
+<section id="s3">
+  <h2>3. أول ملف HTML</h2>
+  <p>لا تحتاج برامج معقدة. افتح المفكرة (Notepad) واكتب الكود، ثم احفظ الملف باسم مثل <b>index.html</b> واختر الترميز UTF-8 حتى تظهر العربية صحيحة. بعدها اضغط على الملف مرتين ليفتح في المتصفح.</p>
+  <p class="note">امتداد الملف يجب أن يكون .html وليس .txt. وبعد أي تعديل احفظ الملف وحدّث الصفحة في المتصفح.</p>
+</section>
+
+<section id="s4">
+  <h2>4. هيكل الصفحة</h2>
+  <p>كل صفحة تبدأ بالهيكل نفسه. <b>head</b> فيه معلومات الصفحة مثل العنوان الذي يظهر على تبويب المتصفح، و<b>body</b> فيه ما يراه الزائر.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;صفحتي الأولى&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;أهلاً بك&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+  <div class="row"><button onclick="tryIt(this)">جرّبه</button></div>
+  <p class="note">لاحظ الإزاحة: الوسم داخل وسم آخر نكتبه بمسافة للداخل لتسهيل القراءة. dir="rtl" تجعل الصفحة من اليمين لليسار.</p>
+</section>
+
+<section id="s5">
+  <h2>5. العناوين والفقرات</h2>
+  <p>العناوين من h1 (الأكبر) إلى h6 (الأصغر). الفقرة تُكتب بالوسم p، وللانتقال إلى سطر جديد نستخدم br.</p>
+<pre>&lt;h1&gt;عنوان رئيسي&lt;/h1&gt;
+&lt;h2&gt;عنوان فرعي&lt;/h2&gt;
+&lt;p&gt;هذه فقرة.&lt;br&gt;وهذا سطر جديد.&lt;/p&gt;
+&lt;p&gt;كلمة &lt;b&gt;غامقة&lt;/b&gt; وكلمة &lt;i&gt;مائلة&lt;/i&gt;&lt;/p&gt;</pre>
+  <div class="row"><button onclick="tryIt(this)">جرّبه</button></div>
+</section>
+
+<section id="s6">
+  <h2>6. القوائم</h2>
+  <p>القائمة النقطية ul، والمرقّمة ol، وكل عنصر داخلها يُكتب بالوسم li.</p>
+<pre>&lt;ul&gt;
+  &lt;li&gt;تفاح&lt;/li&gt;
+  &lt;li&gt;موز&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol&gt;
+  &lt;li&gt;افتح المفكرة&lt;/li&gt;
+  &lt;li&gt;اكتب الكود&lt;/li&gt;
+&lt;/ol&gt;</pre>
+  <div class="row"><button onclick="tryIt(this)">جرّبه</button></div>
+</section>
+
+<section id="s7">
+  <h2>7. الروابط والصور</h2>
+  <p>الرابط بالوسم a والخاصية href التي تحمل العنوان. الصورة بالوسم img والخاصية src التي تحمل اسم الملف، و alt وصف بديل للصورة. وسم الصورة لا يحتاج وسم إغلاق.</p>
+<pre>&lt;a href="https://www.wikipedia.org"&gt;موسوعة ويكيبيديا&lt;/a&gt;
+&lt;img src="photo.jpg" alt="صورتي" width="200"&gt;</pre>
+  <p class="note">ضع ملف الصورة في المجلد نفسه الذي فيه ملف الصفحة وافتح الصفحة من جهازك. الصور لا تظهر في المحرّر التجريبي أدناه.</p>
+</section>
+
+<section id="s8">
+  <h2>8. تنسيق بسيط بـ CSS</h2>
+  <p>نضيف الألوان والخطوط عبر الخاصية style داخل الوسم، أو عبر وسم style في head ليشمل الصفحة كلها.</p>
+<pre>&lt;style&gt;
+  body { background: #eef7ff; font-family: Tahoma; }
+  h1 { color: darkblue; text-align: center; }
+  p { color: green; font-size: 20px; }
+&lt;/style&gt;
+&lt;h1&gt;صفحة ملوّنة&lt;/h1&gt;
+&lt;p&gt;هذا نص أخضر.&lt;/p&gt;</pre>
+  <div class="row"><button onclick="tryIt(this)">جرّبه</button></div>
+</section>
+
+<section>
+  <h2>خلاصة</h2>
+  <ul class="sum">
+    <li>HTML تصف المحتوى، و CSS تنسّق المظهر.</li>
+    <li>الوسم له فتح وإغلاق: &lt;p&gt; ... &lt;/p&gt;.</li>
+    <li>الصفحة تتكون من head و body داخل html.</li>
+    <li>احفظ الملف بامتداد .html وبترميز UTF-8.</li>
+  </ul>
+  <p class="note">تحدٍّ: أنشئ صفحة عن نفسك فيها عنوان، وفقرة تعريفية، وقائمة بهواياتك، وغيّر لون الخلفية.</p>
+</section>
+
+<section id="editor" style="border-inline-start:0;padding-inline-start:0">
+  <h2>المحرّر التجريبي</h2>
+  <p>عدّل الكود في الأسفل واضغط «شغّل» لترى النتيجة.</p>
+  <label for="code" style="position:absolute;left:-9999px">الكود</label>
+  <textarea id="code" spellcheck="false">&lt;h1&gt;مرحباً&lt;/h1&gt;
+&lt;p&gt;هذه صفحتي الأولى.&lt;/p&gt;</textarea>
+  <div class="row"><button onclick="run()">شغّل</button><button class="alt" onclick="copyCode()" id="cp">انسخ الكود</button></div>
+  <iframe id="view" title="نتيجة الكود" sandbox=""></iframe>
+</section>
+<div class="cta-wrap"><a class="cta" href="#practice">جرّب ما تعلّمته بنفسك 🚀</a></div>
+</main>
+
+<main id="practice">
+  <a class="back" href="#lessons">← رجوع للدروس</a>
+  <div class="top">
+    <h1>جرّب بنفسك!</h1>
+    <p>هذه ستة تحديات على ما تعلّمته. اكتب الكود في كل تحدٍّ، اضغط «شغّل» لترى النتيجة، ثم «تحقّق» لنعرف إن نجحت.</p>
+    <div class="prog"><span class="stars" id="stars">☆☆☆☆☆☆</span><span id="pcount">0 من 6</span></div>
+  </div>
+  <div id="chs"></div>
+  <div class="win" id="win">🎉 أحسنت! أنت الآن تعرف أساسيات HTML</div>
+</main>
+
+<script>
+const code = document.getElementById("code"), view = document.getElementById("view");
+function run(){
+  view.srcdoc = '<html dir="rtl"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;padding:8px}</style></head><body>' + code.value + '</body></html>';
+}
+function tryIt(btn){
+  const pre = btn.closest("section").querySelector("pre");
+  let t = pre.textContent;
+  // keep only the body part when a full page is shown
+  const m = t.match(/<body>([\s\S]*)<\/body>/);
+  if (m) t = m[1].replace(/^\n|\n\s*$/g,"").replace(/^ {4}/gm,"");
+  code.value = t;
+  run();
+  document.getElementById("editor").scrollIntoView({behavior:"smooth"});
+}
+function copyCode(){
+  const b = document.getElementById("cp");
+  try { navigator.clipboard.writeText(code.value).then(()=>{b.textContent="تم النسخ";setTimeout(()=>b.textContent="انسخ الكود",1500)}); }
+  catch(e){ code.select(); }
+}
+run();
+
+// Intro
+(function(){
+  const intro = document.getElementById("intro"), fl = document.getElementById("fl");
+  const tags = ["<html>","</>","<p>","<h1>","<body>","<a>","<img>","{ }","<ul>","<li>","<head>","</p>"];
+  tags.forEach((t,i)=>{
+    const s = document.createElement("span");
+    s.className = "fl"; s.textContent = t;
+    s.style.left = (4 + (i*83)%88) + "%";
+    s.style.top = (6 + (i*47)%84) + "%";
+    s.style.animationDelay = (i*0.5) + "s";
+    fl.appendChild(s);
+  });
+  let done = false;
+  function finish(){
+    if (done) return; done = true;
+    intro.classList.add("out");
+    setTimeout(()=>{ intro.remove(); document.body.classList.remove("locked"); }, 1000);
+  }
+  document.getElementById("skip").addEventListener("click", finish);
+  setTimeout(finish, 4400);
+})();
+
+// Routing: #practice shows the practice page
+function route(){
+  const p = location.hash === "#practice";
+  document.body.classList.toggle("pm", p);
+  if (p) window.scrollTo(0,0);
+}
+addEventListener("hashchange", route);
+route();
+
+// Practice challenges
+const CH = [
+  {t:"التحدي 1: فقرتك الأولى", q:"اكتب فقرة باستخدام وسم &lt;p&gt; تعرّف فيها بنفسك.", s:"<!-- اكتب هنا -->\n",
+   f:d=>{const p=d.querySelector("p"); if(!p) return "لم أجد وسم <code>&lt;p&gt;</code>. اكتبه بوسم فتح ووسم إغلاق <code>&lt;/p&gt;</code>."; if(!p.textContent.trim()) return "الفقرة فارغة. اكتب اسمك بين الوسمين.";}},
+  {t:"التحدي 2: عنوان وفقرة", q:"اكتب عنواناً رئيسياً بالوسم &lt;h1&gt; تحته فقرة بالوسم &lt;p&gt;.", s:"<!-- اكتب هنا -->\n",
+   f:d=>{const h=d.querySelector("h1"); if(!h||!h.textContent.trim()) return "لم أجد عنواناً مكتوباً داخل <code>&lt;h1&gt;</code>."; const p=d.querySelector("p"); if(!p||!p.textContent.trim()) return "أضف فقرة مكتوبة بالوسم <code>&lt;p&gt;</code>.";}},
+  {t:"التحدي 3: قائمة هواياتك", q:"اصنع قائمة نقطية &lt;ul&gt; فيها ثلاثة عناصر &lt;li&gt; على الأقل.", s:"<ul>\n  \n</ul>",
+   f:d=>{const l=d.querySelector("ul,ol"); if(!l) return "لم أجد قائمة <code>&lt;ul&gt;</code>."; const n=[...l.querySelectorAll("li")].filter(x=>x.textContent.trim()).length; if(n<3) return "لديك "+n+" من 3 عناصر <code>&lt;li&gt;</code> مكتوبة. أضف المزيد.";}},
+  {t:"التحدي 4: رابط", q:"اصنع رابطاً بالوسم &lt;a&gt; ينقل إلى https://www.wikipedia.org واكتب له نصاً يظهر للزائر.", s:"<!-- اكتب هنا -->\n",
+   f:d=>{const a=d.querySelector("a"); if(!a) return "لم أجد وسم <code>&lt;a&gt;</code>."; if(!a.getAttribute("href")) return "أضف الخاصية <code>href=\"...\"</code> للرابط."; if(!a.textContent.trim()) return "اكتب نصاً بين وسمي الرابط حتى يراه الزائر.";}},
+  {t:"التحدي 5: لوّن العنوان", q:"عنوان &lt;h1&gt; موجود أمامك. استخدم CSS لتغيّر لونه، مثلاً color: red.", s:"<h1>أنا عنوان مملِّم</h1>\n",
+   f:(d,c)=>{if(!d.querySelector("h1")) return "لا تحذف العنوان <code>&lt;h1&gt;</code>."; if(!/color\s*:/i.test(c)) return "لم أجد تنسيقاً. اكتب <code>&lt;h1 style=\"color:red\"&gt;</code> أو استخدم وسم <code>&lt;style&gt;</code>.";}},
+  {t:"التحدي 6: التحدي الكبير", q:"اصنع صفحة تعريفية عن نفسك: عنوان h1، فقرة p، قائمة فيها عنصران li على الأقل، رابط a، ولون خلفية أو لون نص بـ CSS.", s:"<!-- اصنع صفحتك هنا -->\n",
+   f:(d,c)=>{const need=[]; if(!d.querySelector("h1")) need.push("<code>&lt;h1&gt;</code>"); if(!d.querySelector("p")) need.push("<code>&lt;p&gt;</code>"); if(d.querySelectorAll("li").length<2) need.push("عنصرين <code>&lt;li&gt;</code>"); if(!d.querySelector("a[href]")) need.push("رابط <code>&lt;a href&gt;</code>"); if(!/(background|color)\s*:/i.test(c)) need.push("تنسيق باللون (CSS)"); if(need.length) return "لم تكتمل بعد. نقصك: "+need.join("، ");}}
+];
+const chs = document.getElementById("chs"), done = new Set();
+function cf(){
+  const e = ["🎉","⭐","🎈","✨","🎊"];
+  for (let i=0;i<26;i++){
+    const s = document.createElement("span");
+    s.className = "cf"; s.textContent = e[i%e.length];
+    s.style.left = Math.random()*95 + "%";
+    s.style.animationDuration = (2.2 + Math.random()*2) + "s";
+    s.style.animationDelay = (Math.random()*0.6) + "s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 5200);
+  }
+}
+function frame(ta, fr){
+  fr.srcdoc = '<html dir="rtl"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;padding:8px}</style></head><body>' + ta.value + '</body></html>';
+}
+CH.forEach((c,i)=>{
+  const s = document.createElement("section");
+  s.className = "ch";
+  s.innerHTML = '<h2>'+c.t+'</h2><p>'+c.q+'</p>' +
+    '<textarea spellcheck="false" aria-label="'+c.t+'"></textarea>' +
+    '<div class="row"><button class="r">شغّل</button><button class="k">تحقّق ✅</button></div>' +
+    '<iframe sandbox="" title="نتيجة '+c.t+'"></iframe><div class="fb" aria-live="polite"></div>';
+  const ta = s.querySelector("textarea"), fr = s.querySelector("iframe"), fb = s.querySelector(".fb");
+  ta.value = c.s;
+  frame(ta, fr);
+  s.querySelector(".r").onclick = () => frame(ta, fr);
+  s.querySelector(".k").onclick = () => {
+    frame(ta, fr);
+    const d = new DOMParser().parseFromString("<body>" + ta.value + "</body>", "text/html");
+    const msg = c.f(d, ta.value);
+    if (msg){ fb.className = "fb bad"; fb.innerHTML = "🤔 " + msg; }
+    else {
+      fb.className = "fb ok"; fb.textContent = "🌟 ممتاز! إجابة صحيحة.";
+      s.classList.add("done");
+      if (!done.has(i)){
+        done.add(i);
+        document.getElementById("stars").textContent = "⭐".repeat(done.size) + "☆".repeat(CH.length - done.size);
+        document.getElementById("pcount").textContent = done.size + " من " + CH.length;
+        if (done.size === CH.length){ document.getElementById("win").classList.add("show"); cf(); }
+      }
+    }
+  };
+  chs.appendChild(s);
+});
+</script>
+</body>
+</html>
